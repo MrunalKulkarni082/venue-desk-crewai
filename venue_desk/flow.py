@@ -139,7 +139,8 @@ class VenueDeskFlow(Flow[VenueState]):
             self.state.needs_human = True
         self.state.review_notes = review.issues
         self.state.needs_human |= review.needs_human
-        if e.language != "english" and os.getenv("SWAHILI_AUTO_SEND", "no") != "yes":
+        local = os.environ.get("VENUE_LLM_LABEL", "").endswith("(local)")
+        if e.language != "english" and local and os.getenv("SWAHILI_AUTO_SEND", "no") != "yes":
             # small local models write weak Swahili: a person reads it before it goes out
             self.state.needs_human = True
             self.state.review_notes.append("Swahili reply held for staff review")

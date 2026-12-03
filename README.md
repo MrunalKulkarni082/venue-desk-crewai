@@ -60,8 +60,9 @@ ollama pull qwen2.5:7b
 .venv/bin/python run.py --staff "Is the main hall free on 9 Jan 2027? Price for 250 guests, premium?"
 ```
 
-To use a hosted model, set `VENUE_LLM` (see `.env.example`), for example
-`VENUE_LLM=gpt-4o-mini OPENAI_API_KEY=... .venv/bin/python evaluate.py`.
+To use a free hosted open source model instead, put a free [Groq](https://console.groq.com) key in `.env`
+as `GROQ_API_KEY=...` (default model `openai/gpt-oss-120b`). Hugging Face (`HF_TOKEN`) and OpenRouter
+(`OPENROUTER_API_KEY`) work the same way; see `PROVIDERS` in `venue_desk/crew.py`.
 
 ## Test results
 
@@ -69,12 +70,14 @@ Each test checks the route, availability, the space chosen, the exact total in t
 flag, the language, and that no money figure in the reply was invented. See `outputs/eval_report_*.md`
 for every reply in full.
 
-Run on an RTX 3090 with free local models, 2 December 2026:
+Local models on an RTX 3090 (2 December 2026) and an open-weight model on Groq's free API (3 December 2026).
+The Swahili staff-review rule applies only to local models, so the Groq run has one check fewer.
 
 | Model | Checks passed | Cases passed | Time per message |
 |---|---|---|---|
 | Qwen 2.5 7B (Ollama) | 32 / 33 | 7 / 8 | 2 to 12 s |
 | Qwen 2.5 14B (Ollama) | 32 / 33 | 7 / 8 | 2 to 18 s |
+| **gpt-oss-120b (open weights) on Groq free tier** | **32 / 32** | **8 / 8** | 12 to 24 s (free tier token limit) |
 
 The one failure differs by model, and both are on the safe side:
 
@@ -89,7 +92,8 @@ The one failure differs by model, and both are on the safe side:
   quality is a separate matter: a 7B model sometimes adds small rules that are not in the venue
   policy, and its Swahili is weak. Swahili replies are therefore held for staff review by default
   (`SWAHILI_AUTO_SEND=yes` turns this off once a stronger model is used).
-* Swahili from both 7B and 14B is grammatically weak, so the staff review rule stays on for local models.
+* Swahili from both 7B and 14B is grammatically weak, so local models hold Swahili replies for staff review.
+  gpt-oss-120b writes natural Swahili, so with it replies go out directly.
 * The reviewer agent sometimes flags staff when it does not need to. That is a safe failure, but it
   costs staff time, so it is a thing to measure on real messages.
 

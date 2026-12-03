@@ -8,7 +8,10 @@ import os
 import gradio as gr
 
 from venue_desk import venue_tools as vt
+from venue_desk.crew import get_llm
 from venue_desk.flow import handle
+
+get_llm()   # sets VENUE_LLM_LABEL
 
 EXAMPLES = [
     "Hi, I'm Neema. Is the garden free on 20 February for a wedding with 180 guests? Is there parking?",
@@ -64,7 +67,7 @@ with gr.Blocks(title="Venue Desk") as demo:
         "Write as a customer of a (fictional) venue in Dar es Salaam, in English or Swahili. "
         "Three agents read your message, write the reply and review it. Prices, availability and holds "
         "are worked out by code, and every reply is checked before it is sent. "
-        f"Model: `{os.getenv('VENUE_LLM', 'ollama/qwen2.5:7b')}`, running locally. A reply takes about 5 to 15 seconds.")
+        f"Model: open source `{os.environ['VENUE_LLM_LABEL']}`. A reply takes about 5 to 15 seconds.")
     with gr.Row():
         with gr.Column(scale=3):
             chat = gr.Chatbot(height=460, label="WhatsApp conversation")

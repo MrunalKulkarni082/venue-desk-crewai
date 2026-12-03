@@ -9,13 +9,44 @@ from .models import Enquiry, Review, Facts
 from .venue_tools import VENUE, money
 
 
+# Free hosted APIs that serve open source models. All speak the OpenAI chat format.
+PROVIDERS = {
+    # keyless: Pollinations serves an open-weight model (gpt-oss) with no sign up
+    "pollinations": ("https://text.pollinations.ai/openai",  None,             "openai-fast"),
+    #  name        base url                                   key variable      default open model
+    "groq":       ("https://api.groq.com/openai/v1",          "GROQ_API_KEY",   "openai/gpt-oss-120b"),
+    "hf":         ("https://router.huggingface.co/v1",        "HF_TOKEN",       "meta-llama/Llama-3.3-70B-Instruct"),
+    "openrouter": ("https://openrouter.ai/api/v1",            "OPENROUTER_API_KEY", "meta-llama/llama-3.3-70b-instruct:free"),
+}
+
+
+def load_env(path=".env"):
+    """Read KEY=value lines from .env without printing them."""
+    try:
+        for line in open(path):
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.strip().split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"'))
+    except FileNotFoundError:
+        pass
+
+
 def get_llm() -> LLM:
+    """Pick the model. LLM_PROVIDER=groq|hf|openrouter uses a free hosted open source model.
+    Otherwise the first provider with a key set is used, and with no key a local Ollama model."""
+    load_env()
+    prov = os.getenv("LLM_PROVIDER") or next((p for p, (_, k, _) in PROVIDERS.items() if k and os.getenv(k)), "ollama")
+    if prov in PROVIDERS:
+        url, key, default = PROVIDERS[prov]
+        model = os.getenv("VENUE_LLM", default)
+        os.environ["VENUE_LLM_LABEL"] = f"{model} via {prov}"
+        extra = {"reasoning_effort": "low"} if "gpt-oss" in model else {}   # fewer tokens, same answers here
+        return LLM(model=f"openai/{model}", base_url=url, api_key=os.environ[key] if key else "none", temperature=0,
+                   context_window_size=32768, **extra)
     model = os.getenv("VENUE_LLM", "ollama/qwen2.5:7b")
-    kw = {"temperature": 0}
-    if model.startswith("ollama/"):
-        kw["base_url"] = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-        kw["context_window_size"] = 32768   # Qwen 2.5 window, so CrewAI does not assume 8k
-    return LLM(model=model, **kw)
+    os.environ["VENUE_LLM_LABEL"] = f"{model} (local)"
+    return LLM(model=model, temperature=0, base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+               context_window_size=32768)
 
 
 V = VENUE["venue"]

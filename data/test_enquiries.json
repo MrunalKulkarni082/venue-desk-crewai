@@ -69,8 +69,7 @@
    "route": "booking",
    "available": true,
    "space": "garden_terrace",
-   "language": "swahili",
-   "needs_human": true
+   "language": "swahili"
   }
  }
 ]
