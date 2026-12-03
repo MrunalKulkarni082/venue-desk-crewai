@@ -1,0 +1,52 @@
+# Demo data for a fictional venue. Replace with the real venue's details.
+venue:
+  name: Msasani Bay Events Hall
+  city: Dar es Salaam
+  currency: TZS
+  vat_rate: 0.18
+  deposit_rate: 0.30
+  hold_hours: 72
+  whatsapp_staff: "+255 700 000 000"
+
+spaces:
+  main_hall:
+    label: Main Hall
+    capacity_banquet: 400
+    capacity_theatre: 600
+    hire_weekday: 3500000
+    hire_weekend: 5000000
+  garden_terrace:
+    label: Garden Terrace
+    capacity_banquet: 250
+    capacity_theatre: 300
+    hire_weekday: 2500000
+    hire_weekend: 3800000
+  board_room:
+    label: Board Room
+    capacity_banquet: 20
+    capacity_theatre: 30
+    hire_weekday: 400000
+    hire_weekend: 550000
+
+catering_per_head:
+  none: 0
+  standard: 35000
+  premium: 55000
+
+faq:
+  - keys: [parking, car, cars]
+    answer: Free parking for about 120 cars, with security staff on site during events.
+  - keys: [time, hours, late, music, curfew, end]
+    answer: Events can run from 08:00 to 23:30. Amplified music must stop at 23:00.
+  - keys: [decor, decoration, decorator, own]
+    answer: Outside decorators are welcome. Set up can start 6 hours before the event at no extra charge.
+  - keys: [alcohol, bar, drinks]
+    answer: A licensed bar can be arranged. Guests may not bring their own alcohol.
+  - keys: [payment, pay, deposit, mpesa, bank]
+    answer: A 30% deposit confirms the booking, paid by bank transfer or M-Pesa. The balance is due 14 days before the event.
+  - keys: [cancel, cancellation, refund]
+    answer: Cancellations more than 60 days before the event get the deposit back minus 10%. Later cancellations lose the deposit.
+  - keys: [location, where, address, directions]
+    answer: We are on Msasani Peninsula, Dar es Salaam. Staff will share a map pin on request.
+  - keys: [generator, power, electricity]
+    answer: A standby generator covers all spaces.

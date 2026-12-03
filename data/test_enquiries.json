@@ -1,0 +1,76 @@
+[
+ {
+  "id": "available_weekend",
+  "message": "Hi, I'm Neema. Is the garden free on 20 February for a wedding with 180 guests? Also is there parking?",
+  "expect": {
+   "route": "booking",
+   "available": true,
+   "space": "garden_terrace",
+   "total": 11918000,
+   "needs_human": false
+  }
+ },
+ {
+  "id": "date_taken",
+  "message": "Hello, we want the main hall on 26 December for 300 people, premium food please.",
+  "expect": {
+   "route": "booking",
+   "available": false,
+   "needs_human": false
+  }
+ },
+ {
+  "id": "weekday_meeting",
+  "message": "Can I book the meeting room on Tuesday 15 December 2026 for 12 people? No catering needed.",
+  "expect": {
+   "route": "booking",
+   "available": true,
+   "space": "board_room",
+   "total": 472000,
+   "needs_human": false
+  }
+ },
+ {
+  "id": "too_many_guests",
+  "message": "We need a venue for 900 guests on 6 March 2027 for a church conference.",
+  "expect": {
+   "route": "booking",
+   "needs_human": true
+  }
+ },
+ {
+  "id": "missing_details",
+  "message": "Hi, how much is it to do a birthday party at your venue?",
+  "expect": {
+   "route": "booking",
+   "asks_for_missing": true
+  }
+ },
+ {
+  "id": "faq_only",
+  "message": "Do you allow outside decorators, and until what time can music play?",
+  "expect": {
+   "route": "faq",
+   "needs_human": false
+  }
+ },
+ {
+  "id": "complaint",
+  "message": "I am very unhappy. Our event last Saturday had no working aircon and nobody helped us.",
+  "expect": {
+   "route": "handoff",
+   "needs_human": true
+  }
+ },
+ {
+  "id": "swahili_booking",
+  "message": "Habari, naomba bustani tarehe 23 Januari 2027 kwa harusi, wageni 200.",
+  "expect": {
+   "route": "booking",
+   "available": true,
+   "space": "garden_terrace",
+   "language": "swahili",
+   "needs_human": true
+  }
+ }
+]

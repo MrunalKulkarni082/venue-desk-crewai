@@ -1,0 +1,4 @@
+crewai>=1.0
+pyyaml
+pydantic>=2
+gradio
