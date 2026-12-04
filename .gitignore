@@ -4,3 +4,4 @@ __pycache__/
 outputs/holds.csv
 outputs/conversations.jsonl
 outputs/app.log
+.gradio/
