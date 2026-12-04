@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as d:
         (shutil.copytree if src.is_dir() else shutil.copy)(src, d / item)
     shutil.rmtree(d / "venue_desk" / "__pycache__", ignore_errors=True)
     (d / "README.md").write_text(
-        "---\ntitle: Venue Desk\nemoji: 📅\ncolorFrom: indigo\ncolorTo: green\nsdk: gradio\n"
+        "---\ntitle: Venue Desk\nemoji: 📅\ncolorFrom: indigo\ncolorTo: green\nsdk: gradio\nsdk_version: 6.33.0\npython_version: \"3.12\"\n"
         "app_file: app.py\npinned: false\nshort_description: CrewAI agents for events venue enquiries\n---\n\n"
         "Code: https://github.com/MrunalKulkarni082/venue-desk-crewai\n")
     api.upload_folder(folder_path=str(d), repo_id=repo, repo_type="space")

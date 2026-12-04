@@ -87,4 +87,5 @@ with gr.Blocks(title="Venue Desk") as demo:
 
 if __name__ == "__main__":
     demo.queue(default_concurrency_limit=1, max_size=10).launch(
-        server_name=os.getenv("HOST", "127.0.0.1"), server_port=int(os.getenv("PORT", "7860")))
+        server_name=os.getenv("HOST", "127.0.0.1"), server_port=int(os.getenv("PORT", "7860")),
+        share=os.getenv("SHARE") == "1")
